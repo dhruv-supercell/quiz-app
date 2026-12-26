@@ -1,139 +1,39 @@
-// Quiz application logic
+// QuizUp application logic. Demo authentication uses this browser's localStorage only.
+const screens=document.querySelectorAll(".screen");
+const startButton=document.getElementById("start-btn");
+const backHomeButton=document.getElementById("back-home-btn");
+const levelButtons=document.querySelectorAll(".level-card");
+const nextButton=document.getElementById("next-btn");
+const quitButton=document.getElementById("quit-btn");
+const playAgainButton=document.getElementById("play-again-btn");
+const homeButton=document.getElementById("home-btn");
+const authForm=document.getElementById("auth-form");
+const authSwitch=document.getElementById("auth-switch");
+const authError=document.getElementById("auth-error");
+const passwordInput=document.getElementById("auth-password");
+let currentLevel="",currentQuestionIndex=0,score=0,hasAnswered=false,isRegister=false;
 
-const screens = document.querySelectorAll(".screen");
-const startButton = document.getElementById("start-btn");
-const backHomeButton = document.getElementById("back-home-btn");
-const levelButtons = document.querySelectorAll(".level-card");
-const nextButton = document.getElementById("next-btn");
-const quitButton = document.getElementById("quit-btn");
-const playAgainButton = document.getElementById("play-again-btn");
-const homeButton = document.getElementById("home-btn");
-
-let currentLevel = "";
-let currentQuestionIndex = 0;
-let score = 0;
-let hasAnswered = false;
-
-function showScreen(screenName) {
-  screens.forEach((screen) => screen.classList.remove("active"));
-  document.getElementById(`${screenName}-screen`).classList.add("active");
-}
-
-startButton.addEventListener("click", () => showScreen("level"));
-backHomeButton.addEventListener("click", () => showScreen("home"));
-quitButton.addEventListener("click", () => showScreen("level"));
-homeButton.addEventListener("click", () => showScreen("home"));
-playAgainButton.addEventListener("click", () => showScreen("level"));
-
-levelButtons.forEach((button) => {
-  button.addEventListener("click", () => startQuiz(button.dataset.level));
-});
-
-function startQuiz(level) {
-  currentLevel = level;
-  currentQuestionIndex = 0;
-  score = 0;
-
-  document.getElementById("current-level").textContent = `${level.toUpperCase()} LEVEL`;
-  showScreen("quiz");
-  renderQuestion();
-}
-
-function renderQuestion() {
-  hasAnswered = false;
-
-  const questions = quizData[currentLevel];
-  const [question, options] = questions[currentQuestionIndex];
-
-  document.getElementById("question-text").textContent = question;
-  document.getElementById("question-label").textContent =
-    `QUESTION ${String(currentQuestionIndex + 1).padStart(2, "0")}`;
-  document.getElementById("question-count").textContent =
-    `Question ${currentQuestionIndex + 1} of ${questions.length}`;
-  document.getElementById("progress-fill").style.width =
-    `${(currentQuestionIndex / questions.length) * 100}%`;
-  document.getElementById("answer-feedback").textContent = "";
-
-  nextButton.disabled = true;
-  nextButton.textContent =
-    currentQuestionIndex === questions.length - 1 ? "View results →" : "Next question →";
-
-  const answerList = document.getElementById("answer-list");
-  answerList.innerHTML = "";
-
-  options.forEach((option, index) => {
-    const answerButton = document.createElement("button");
-    answerButton.className = "answer-option";
-    answerButton.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
-    answerButton.addEventListener("click", () => selectAnswer(index));
-    answerList.appendChild(answerButton);
-  });
-}
-
-function selectAnswer(selectedIndex) {
-  if (hasAnswered) return;
-  hasAnswered = true;
-
-  const correctIndex = quizData[currentLevel][currentQuestionIndex][2];
-  const answerButtons = document.querySelectorAll(".answer-option");
-
-  answerButtons.forEach((button, index) => {
-    button.disabled = true;
-    if (index === correctIndex) button.classList.add("correct");
-    if (index === selectedIndex && index !== correctIndex) button.classList.add("wrong");
-  });
-
-  const feedback = document.getElementById("answer-feedback");
-
-  if (selectedIndex === correctIndex) {
-    score += 1;
-    feedback.textContent = "Correct answer! Well done.";
-    feedback.style.color = "#218653";
-  } else {
-    feedback.textContent = "Not quite. The correct answer is highlighted above.";
-    feedback.style.color = "#c34e4e";
-  }
-
-  nextButton.disabled = false;
-}
-
-nextButton.addEventListener("click", () => {
-  if (!hasAnswered) return;
-
-  const totalQuestions = quizData[currentLevel].length;
-  currentQuestionIndex += 1;
-
-  if (currentQuestionIndex < totalQuestions) {
-    renderQuestion();
-  } else {
-    showResult();
-  }
-});
-
-function showResult() {
-  const totalQuestions = quizData[currentLevel].length;
-  const percentage = Math.round((score / totalQuestions) * 100);
-
-  document.getElementById("final-score").textContent = `${score}/${totalQuestions}`;
-  document.getElementById("score-percent").textContent = `${percentage}% accuracy`;
-
-  let title = "Keep practising!";
-  let message = "Every quiz is a chance to learn something new.";
-
-  if (percentage === 100) {
-    title = "Perfect score!";
-    message = "Outstanding! You answered every question correctly.";
-  } else if (percentage >= 70) {
-    title = "Excellent work!";
-    message = "You have a great general knowledge foundation.";
-  } else if (percentage >= 40) {
-    title = "Good effort!";
-    message = "You're making progress. Keep learning and try again.";
-  }
-
-  document.getElementById("result-title").textContent = title;
-  document.getElementById("result-message").textContent = message;
-  document.getElementById("progress-fill").style.width = "100%";
-
-  showScreen("result");
-}
+function showScreen(name){screens.forEach(s=>s.classList.remove("active"));document.getElementById(name+"-screen").classList.add("active");}
+function getUsers(){try{return JSON.parse(localStorage.getItem("quizup_users")||"{}");}catch{return {};}}
+function setSession(user){localStorage.setItem("quizup_session",JSON.stringify({name:user.name,email:user.email}));updateHeader();showScreen("home");}
+function updateHeader(){let session=null;try{session=JSON.parse(localStorage.getItem("quizup_session")||"null");}catch{}const label=document.getElementById("user-label"),logout=document.getElementById("logout-btn");label.textContent=session?"Hi, "+session.name:"";logout.hidden=!session;}
+function switchAuth(){isRegister=!isRegister;document.getElementById("auth-title").textContent=isRegister?"Create your account.":"Welcome back.";document.getElementById("auth-subtitle").textContent=isRegister?"A few details and you're ready to play.":"Sign in to continue your quiz journey.";document.getElementById("name-field").hidden=!isRegister;document.getElementById("name-label").hidden=!isRegister;document.getElementById("auth-name").required=isRegister;document.getElementById("auth-password").autocomplete=isRegister?"new-password":"current-password";document.getElementById("auth-submit").innerHTML=isRegister?'Create account <i class="fa-solid fa-arrow-right"></i>':'Sign in <i class="fa-solid fa-arrow-right"></i>';document.getElementById("switch-prompt").textContent=isRegister?"Already have an account?":"New to QuizUp?";authSwitch.textContent=isRegister?"Sign in":"Create an account";authError.textContent="";}
+authSwitch.addEventListener("click",switchAuth);
+document.getElementById("password-toggle").addEventListener("click",()=>{const show=passwordInput.type==="password";passwordInput.type=show?"text":"password";document.querySelector("#password-toggle i").className=show?"fa-regular fa-eye-slash":"fa-regular fa-eye";});
+async function hashPassword(password,salt){const bytes=new TextEncoder().encode(salt+password);const digest=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+authForm.addEventListener("submit",async event=>{event.preventDefault();authError.textContent="";const email=document.getElementById("auth-email").value.trim().toLowerCase(),password=passwordInput.value;const users=getUsers();try{if(isRegister){const name=document.getElementById("auth-name").value.trim();if(!name){authError.textContent="Please enter your name.";return;}if(password.length<6){authError.textContent="Use at least 6 characters for your password.";return;}if(users[email]){authError.textContent="An account with this email already exists.";return;}const salt=crypto.getRandomValues(new Uint8Array(16)).join("-");users[email]={name,email,salt,passwordHash:await hashPassword(password,salt)};localStorage.setItem("quizup_users",JSON.stringify(users));setSession(users[email]);}else{const user=users[email];if(!user||user.passwordHash!==await hashPassword(password,user.salt)){authError.textContent="Email or password is incorrect.";return;}setSession(user);}}catch(error){authError.textContent="Authentication needs a secure browser context. Run this site with VS Code Live Server.";console.error(error);}});
+function logout(){localStorage.removeItem("quizup_session");updateHeader();authForm.reset();showScreen("login");}
+document.getElementById("logout-btn").addEventListener("click",logout);
+document.getElementById("brand-home").addEventListener("click",event=>{event.preventDefault();if(localStorage.getItem("quizup_session"))showScreen("home");});
+if(localStorage.getItem("quizup_session")){updateHeader();showScreen("home");}
+startButton.addEventListener("click",()=>showScreen("level"));
+backHomeButton.addEventListener("click",()=>showScreen("home"));
+quitButton.addEventListener("click",()=>showScreen("level"));
+homeButton.addEventListener("click",()=>showScreen("home"));
+playAgainButton.addEventListener("click",()=>showScreen("level"));
+levelButtons.forEach(button=>button.addEventListener("click",()=>startQuiz(button.dataset.level)));
+function startQuiz(level){currentLevel=level;currentQuestionIndex=0;score=0;document.getElementById("current-level").textContent=level.toUpperCase()+" LEVEL";showScreen("quiz");renderQuestion();}
+function renderQuestion(){hasAnswered=false;const questions=quizData[currentLevel];const [question,options]=questions[currentQuestionIndex];document.getElementById("question-text").textContent=question;document.getElementById("question-label").textContent="QUESTION "+String(currentQuestionIndex+1).padStart(2,"0");document.getElementById("question-count").textContent="Question "+(currentQuestionIndex+1)+" of "+questions.length;document.getElementById("progress-fill").style.width=(currentQuestionIndex/questions.length*100)+"%";document.getElementById("answer-feedback").textContent="";nextButton.disabled=true;nextButton.innerHTML=currentQuestionIndex===questions.length-1?'View results <i class="fa-solid fa-arrow-right"></i>':'Next question <i class="fa-solid fa-arrow-right"></i>';const list=document.getElementById("answer-list");list.innerHTML="";options.forEach((option,index)=>{const button=document.createElement("button");button.className="answer-option";button.textContent=String.fromCharCode(65+index)+". "+option;button.addEventListener("click",()=>selectAnswer(index));list.appendChild(button);});}
+function selectAnswer(selectedIndex){if(hasAnswered)return;hasAnswered=true;const correctIndex=quizData[currentLevel][currentQuestionIndex][2];document.querySelectorAll(".answer-option").forEach((button,index)=>{button.disabled=true;if(index===correctIndex)button.classList.add("correct");if(index===selectedIndex&&index!==correctIndex)button.classList.add("wrong");});const feedback=document.getElementById("answer-feedback");if(selectedIndex===correctIndex){score++;feedback.textContent="Correct answer! Well done.";feedback.style.color="#218653";}else{feedback.textContent="Not quite. The correct answer is highlighted above.";feedback.style.color="#c34e4e";}nextButton.disabled=false;}
+nextButton.addEventListener("click",()=>{if(!hasAnswered)return;currentQuestionIndex++;if(currentQuestionIndex<quizData[currentLevel].length)renderQuestion();else showResult();});
+function showResult(){const total=quizData[currentLevel].length,percentage=Math.round(score/total*100);document.getElementById("final-score").textContent=score+"/"+total;document.getElementById("score-percent").textContent=percentage+"% accuracy";let title="Keep practising!",message="Every quiz is a chance to learn something new.";if(percentage===100){title="Perfect score!";message="Outstanding! You answered every question correctly.";}else if(percentage>=70){title="Excellent work!";message="You have a great general knowledge foundation.";}else if(percentage>=40){title="Good effort!";message="You're making progress. Keep learning and try again.";}document.getElementById("result-title").textContent=title;document.getElementById("result-message").textContent=message;document.getElementById("progress-fill").style.width="100%";showScreen("result");}
