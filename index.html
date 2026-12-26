@@ -3,65 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
   <title>QuizMaster | General Knowledge Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/questions.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" onclick="showScreen('home'); return false;">QuizMaster<span>.</span></a>
-    <span class="header-tag">GENERAL KNOWLEDGE</span>
+    <a class="brand" href="#" onclick="showScreen('home'); return false;" aria-label="QuizMaster home">
+      <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+      <span>quiz<span class="brand-accent">master</span></span>
+    </a>
+    <span class="header-tag"><i class="fa-solid fa-circle"></i> GENERAL KNOWLEDGE</span>
   </header>
 
   <main class="container">
-    <!-- Home screen -->
     <section id="home-screen" class="screen active">
       <div class="hero-card">
-        <div class="hero-icon" aria-hidden="true">🌍📚🏆</div>
-        <p class="eyebrow">LEARN · PLAY · IMPROVE</p>
-        <h1>Challenge Your<br><span>Knowledge!</span></h1>
-        <p class="intro">Ready to test what you know? Choose your level, answer the questions and see how well you score.</p>
-        <button class="btn btn-primary btn-large" id="start-btn">Start Quiz <span aria-hidden="true">→</span></button>
+        <div class="hero-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+        <p class="eyebrow"><span></span> LEARN · PLAY · IMPROVE</p>
+        <h1>Make every answer<br><span>count.</span></h1>
+        <p class="intro">Put your knowledge to the test. Choose a difficulty, take on the questions and track how far you can go.</p>
+        <button class="btn btn-primary btn-large" id="start-btn">Start a quiz <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="hero-note"><i class="fa-solid fa-shield-halved"></i> 3 difficulty levels <span>·</span> 10 questions each</div>
       </div>
       <div class="feature-row">
-        <div class="feature"><span><i class="fa-solid fa-trophy"></i>
-        </span><strong>Easy</strong><small>Beginner friendly</small></div>
-
-        <div class="feature"><span><i class="fa-solid fa-trophy"></i>
-         </span><strong>Medium</strong><small>Test your knowledge</small></div>
-
-        <div class="feature"><span><i class="fa-solid fa-trophy"></i>
-        </span><strong>Hard</strong><small>Challenge yourself</small></div>
-        
+        <div class="feature"><span class="feature-icon easy-icon"><i class="fa-solid fa-seedling"></i></span><strong>Easy</strong><small>Build your confidence</small></div>
+        <div class="feature"><span class="feature-icon medium-icon"><i class="fa-solid fa-bolt"></i></span><strong>Medium</strong><small>Put skills to the test</small></div>
+        <div class="feature"><span class="feature-icon hard-icon"><i class="fa-solid fa-fire"></i></span><strong>Hard</strong><small>Take on the challenge</small></div>
       </div>
     </section>
 
-    <!-- Level selection screen -->
     <section id="level-screen" class="screen">
       <div class="section-heading">
-        <p class="eyebrow">STEP 1</p>
-        <h1>Choose your level</h1>
-        <p>Select the difficulty you want to try. Each level has 10 questions.</p>
+        <p class="eyebrow"><span></span> STEP 01</p>
+        <h1>Choose your challenge</h1>
+        <p>Pick a level that matches your knowledge. You’ll get 10 questions to prove it.</p>
       </div>
       <div class="level-grid">
         <button class="level-card easy-card" data-level="easy">
-          <span class="level-icon">🌱</span><span class="level-name">Easy</span>
-          <span class="level-description">A relaxed start for beginners</span><span class="level-meta">10 questions</span>
+          <span class="level-icon"><i class="fa-solid fa-seedling"></i></span>
+          <span class="level-name">Easy</span>
+          <span class="level-description">A relaxed start to warm up your knowledge.</span>
+          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
         </button>
         <button class="level-card medium-card" data-level="medium">
-          <span class="level-icon">🚀</span><span class="level-name">Medium</span>
-          <span class="level-description">A little more challenging</span><span class="level-meta">10 questions</span>
+          <span class="level-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span class="level-name">Medium</span>
+          <span class="level-description">A balanced test for curious minds.</span>
+          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
         </button>
         <button class="level-card hard-card" data-level="hard">
-          <span class="level-icon">🔥</span><span class="level-name">Hard</span>
-          <span class="level-description">For the serious quiz taker</span><span class="level-meta">10 questions</span>
+          <span class="level-icon"><i class="fa-solid fa-fire"></i></span>
+          <span class="level-name">Hard</span>
+          <span class="level-description">A tougher challenge for quiz experts.</span>
+          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
         </button>
       </div>
-      <button class="btn btn-text" id="back-home-btn">← Back to home</button>
+      <button class="btn btn-text" id="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Back to home</button>
     </section>
 
-    <!-- Quiz screen -->
     <section id="quiz-screen" class="screen">
       <div class="quiz-topline">
         <span class="level-pill" id="current-level">EASY LEVEL</span>
@@ -69,22 +75,21 @@
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="quiz-card">
-        <p class="eyebrow" id="question-label">QUESTION 01</p>
+        <p class="eyebrow"><span></span> <span id="question-label">QUESTION 01</span></p>
         <h2 id="question-text">Question text appears here</h2>
         <div class="answer-list" id="answer-list"></div>
         <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
         <div class="quiz-actions">
-          <button class="btn btn-primary" id="next-btn" disabled>Next question →</button>
+          <button class="btn btn-primary" id="next-btn" disabled>Next question <i class="fa-solid fa-arrow-right"></i></button>
         </div>
       </div>
-      <button class="btn btn-text" id="quit-btn">Quit quiz</button>
+      <button class="btn btn-text" id="quit-btn"><i class="fa-solid fa-xmark"></i> Quit quiz</button>
     </section>
 
-    <!-- Result screen -->
     <section id="result-screen" class="screen">
       <div class="result-card">
-        <div class="result-trophy">🏆</div>
-        <p class="eyebrow">QUIZ COMPLETED</p>
+        <div class="result-trophy"><i class="fa-solid fa-trophy"></i></div>
+        <p class="eyebrow"><span></span> QUIZ COMPLETED</p>
         <h1 id="result-title">Well done!</h1>
         <p class="result-subtitle" id="result-message">Here is how you performed.</p>
         <div class="score-circle">
@@ -93,13 +98,12 @@
         </div>
         <p class="score-percent" id="score-percent">0% accuracy</p>
         <div class="result-actions">
-          <button class="btn btn-primary" id="play-again-btn">Play again</button>
-          <button class="btn btn-secondary" id="home-btn">Back to home</button>
+          <button class="btn btn-primary" id="play-again-btn">Play again <i class="fa-solid fa-rotate-right"></i></button>
+          <button class="btn btn-secondary" id="home-btn"><i class="fa-solid fa-house"></i> Back to home</button>
         </div>
       </div>
     </section>
   </main>
-
-  <footer>Made for curious minds <span>♥</span></footer>
+  <footer>Built for curious minds <span>·</span> Keep learning, keep growing.</footer>
 </body>
 </html>
