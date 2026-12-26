@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>QuizMaster | General Knowledge Quiz</title>
+  <meta name="theme-color" content="#ffd600">
+  <title>QuizUp | General Knowledge Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/questions.js" defer></script>
@@ -15,20 +15,53 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" onclick="showScreen('home'); return false;" aria-label="QuizMaster home">
-      <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
-      <span>quiz<span class="brand-accent">master</span></span>
+    <a class="brand" href="#" id="brand-home" aria-label="QuizUp home">
+      <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+      <span>QUIZ<span class="brand-accent">UP</span></span>
     </a>
-    <span class="header-tag"><i class="fa-solid fa-circle"></i> GENERAL KNOWLEDGE</span>
+    <div class="header-right">
+      <span class="header-tag"><i class="fa-solid fa-circle"></i> GENERAL KNOWLEDGE</span>
+      <span class="user-label" id="user-label"></span>
+      <button class="logout-btn" id="logout-btn" type="button" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</button>
+    </div>
   </header>
 
   <main class="container">
-    <section id="home-screen" class="screen active">
+    <section id="login-screen" class="screen active">
+      <div class="auth-layout">
+        <div class="auth-intro">
+          <div class="auth-symbol"><i class="fa-solid fa-brain"></i></div>
+          <p class="eyebrow"><span></span> THINK. PLAY. LEVEL UP.</p>
+          <h1>Your next<br>bright idea<br>starts <em>here.</em></h1>
+          <p>Sign in to take on the challenge, sharpen your knowledge and beat your best score.</p>
+          <div class="auth-points"><span><i class="fa-solid fa-check"></i> 3 challenge levels</span><span><i class="fa-solid fa-check"></i> Instant results</span></div>
+        </div>
+        <div class="auth-card">
+          <p class="eyebrow"><span></span> WELCOME TO QUIZUP</p>
+          <h2 id="auth-title">Welcome back.</h2>
+          <p class="auth-subtitle" id="auth-subtitle">Sign in to continue your quiz journey.</p>
+          <form id="auth-form">
+            <label for="auth-name" id="name-label" hidden>Your name</label>
+            <div class="field" id="name-field" hidden><i class="fa-regular fa-user"></i><input id="auth-name" type="text" placeholder="Your name" autocomplete="name"></div>
+            <label for="auth-email">Email address</label>
+            <div class="field"><i class="fa-regular fa-envelope"></i><input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <label for="auth-password">Password</label>
+            <div class="field"><i class="fa-solid fa-lock"></i><input id="auth-password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+            <p class="auth-error" id="auth-error" role="alert"></p>
+            <button class="btn btn-primary btn-wide" id="auth-submit" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p class="auth-switch"><span id="switch-prompt">New to QuizUp?</span> <button id="auth-switch" type="button">Create an account</button></p>
+          <p class="privacy-note"><i class="fa-solid fa-shield-halved"></i> Demo account stored on this device only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="home-screen" class="screen">
       <div class="hero-card">
-        <div class="hero-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="hero-icon"><i class="fa-solid fa-graduation-cap"></i></div>
         <p class="eyebrow"><span></span> LEARN · PLAY · IMPROVE</p>
         <h1>Make every answer<br><span>count.</span></h1>
-        <p class="intro">Put your knowledge to the test. Choose a difficulty, take on the questions and track how far you can go.</p>
+        <p class="intro">Put your knowledge to the test. Choose a difficulty, take on the questions and see how far you can go.</p>
         <button class="btn btn-primary btn-large" id="start-btn">Start a quiz <i class="fa-solid fa-arrow-right"></i></button>
         <div class="hero-note"><i class="fa-solid fa-shield-halved"></i> 3 difficulty levels <span>·</span> 10 questions each</div>
       </div>
@@ -40,48 +73,24 @@
     </section>
 
     <section id="level-screen" class="screen">
-      <div class="section-heading">
-        <p class="eyebrow"><span></span> STEP 01</p>
-        <h1>Choose your challenge</h1>
-        <p>Pick a level that matches your knowledge. You’ll get 10 questions to prove it.</p>
-      </div>
+      <div class="section-heading"><p class="eyebrow"><span></span> STEP 01</p><h1>Choose your challenge</h1><p>Pick a level that matches your knowledge. You’ll get 10 questions to prove it.</p></div>
       <div class="level-grid">
-        <button class="level-card easy-card" data-level="easy">
-          <span class="level-icon"><i class="fa-solid fa-seedling"></i></span>
-          <span class="level-name">Easy</span>
-          <span class="level-description">A relaxed start to warm up your knowledge.</span>
-          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-        <button class="level-card medium-card" data-level="medium">
-          <span class="level-icon"><i class="fa-solid fa-bolt"></i></span>
-          <span class="level-name">Medium</span>
-          <span class="level-description">A balanced test for curious minds.</span>
-          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-        <button class="level-card hard-card" data-level="hard">
-          <span class="level-icon"><i class="fa-solid fa-fire"></i></span>
-          <span class="level-name">Hard</span>
-          <span class="level-description">A tougher challenge for quiz experts.</span>
-          <span class="level-meta">10 questions <i class="fa-solid fa-arrow-right"></i></span>
-        </button>
+        <button class="level-card easy-card" data-level="easy"><span class="level-icon"><i class="fa-solid fa-seedling"></i></span><span class="level-name">Easy</span><span class="level-description">A relaxed start to warm up your knowledge.</span><span class="level-meta"> <i class="fa-solid fa-trophy"></i> 1 trophy <i class="fa-solid fa-arrow-right"></i></span></button>
+        <button class="level-card medium-card" data-level="medium"><span class="level-icon"><i class="fa-solid fa-bolt"></i></span><span class="level-name">Medium</span><span class="level-description">A balanced test for curious minds.</span><span class="level-meta"><i class="fa-solid fa-trophy"></i><i class="fa-solid fa-trophy"></i> 2 trophies <i class="fa-solid fa-arrow-right"></i></span></button>
+        <button class="level-card hard-card" data-level="hard"><span class="level-icon"><i class="fa-solid fa-fire"></i></span><span class="level-name">Hard</span><span class="level-description">A tougher challenge for quiz experts.</span><span class="level-meta"><i class="fa-solid fa-trophy"></i><i class="fa-solid fa-trophy"></i><i class="fa-solid fa-trophy"></i> 3 trophies <i class="fa-solid fa-arrow-right"></i></span></button>
       </div>
       <button class="btn btn-text" id="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Back to home</button>
     </section>
 
     <section id="quiz-screen" class="screen">
-      <div class="quiz-topline">
-        <span class="level-pill" id="current-level">EASY LEVEL</span>
-        <span class="question-count" id="question-count">Question 1 of 10</span>
-      </div>
+      <div class="quiz-topline"><span class="level-pill" id="current-level">EASY LEVEL</span><span class="question-count" id="question-count">Question 1 of 10</span></div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="quiz-card">
         <p class="eyebrow"><span></span> <span id="question-label">QUESTION 01</span></p>
         <h2 id="question-text">Question text appears here</h2>
         <div class="answer-list" id="answer-list"></div>
         <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
-        <div class="quiz-actions">
-          <button class="btn btn-primary" id="next-btn" disabled>Next question <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
+        <div class="quiz-actions"><button class="btn btn-primary" id="next-btn" disabled>Next question <i class="fa-solid fa-arrow-right"></i></button></div>
       </div>
       <button class="btn btn-text" id="quit-btn"><i class="fa-solid fa-xmark"></i> Quit quiz</button>
     </section>
@@ -89,21 +98,14 @@
     <section id="result-screen" class="screen">
       <div class="result-card">
         <div class="result-trophy"><i class="fa-solid fa-trophy"></i></div>
-        <p class="eyebrow"><span></span> QUIZ COMPLETED</p>
-        <h1 id="result-title">Well done!</h1>
+        <p class="eyebrow"><span></span> QUIZ COMPLETED</p><h1 id="result-title">Well done!</h1>
         <p class="result-subtitle" id="result-message">Here is how you performed.</p>
-        <div class="score-circle">
-          <strong id="final-score">0/10</strong>
-          <span>Correct answers</span>
-        </div>
+        <div class="score-circle"><strong id="final-score">0/10</strong><span>Correct answers</span></div>
         <p class="score-percent" id="score-percent">0% accuracy</p>
-        <div class="result-actions">
-          <button class="btn btn-primary" id="play-again-btn">Play again <i class="fa-solid fa-rotate-right"></i></button>
-          <button class="btn btn-secondary" id="home-btn"><i class="fa-solid fa-house"></i> Back to home</button>
-        </div>
+        <div class="result-actions"><button class="btn btn-primary" id="play-again-btn">Play again <i class="fa-solid fa-rotate-right"></i></button><button class="btn btn-secondary" id="home-btn"><i class="fa-solid fa-house"></i> Back to home</button></div>
       </div>
     </section>
   </main>
-  <footer>Built for curious minds <span>·</span> Keep learning, keep growing.</footer>
+  <footer>BUILT FOR CURIOUS MINDS <span>·</span> KEEP LEARNING, KEEP GROWING.</footer>
 </body>
 </html>
